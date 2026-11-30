@@ -20,13 +20,21 @@ in
     # reject the whole file without this at the top
     extraOptionOverrides.IgnoreUnknown = "UseKeychain";
     includes = [ "${config.home.homeDirectory}/.colima/ssh_config" ];
-    settings = builtins.mapAttrs (
-      _: HostName:
-      common
+    settings =
+      builtins.mapAttrs (
+        _: HostName:
+        common
+        // {
+          inherit HostName;
+          User = "nikita";
+        }
+      ) (import ../lib/ssh-hosts.nix)
       // {
-        inherit HostName;
-        User = "nikita";
-      }
-    ) (import ../lib/ssh-hosts.nix);
+        # Logged into as root; Mac-only, reachable over the VPN.
+        delta-d12 = common // {
+          HostName = "172.30.0.169";
+          User = "root";
+        };
+      };
   };
 }
