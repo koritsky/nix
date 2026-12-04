@@ -199,6 +199,7 @@
           ];
           profile.name = "renate";
           profile.secrets = false;
+          profile.fleetKey = true; # age key is on renate now
           services.updog.enable = true;
           # alerts v2 on trial in ml-updog-v2 (main: C07U0RHPM17, ml-up-dog);
           # names in plain text there, so no one is pulled into the channel

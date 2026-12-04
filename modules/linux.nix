@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./fleet-key.nix ];
+
   home.packages = [
     pkgs.nvitop
   ];
@@ -37,6 +39,9 @@
 
   # Fleet aliases so `ssh kitkat` works server-to-server, not just from the Mac.
   # Auth rides the Mac's forwarded agent; ForwardAgent keeps it alive per hop.
+  # Host keys are pinned (files/fleet-known-hosts) so agents' non-interactive
+  # ssh doesn't die on "Host key verification failed" on boxes whose own
+  # known_hosts never learned the others.
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
@@ -44,6 +49,7 @@
       inherit HostName;
       User = "nikita";
       ForwardAgent = true;
+      UserKnownHostsFile = "~/.ssh/known_hosts ${../files/fleet-known-hosts}";
     }) (import ../lib/ssh-hosts.nix);
   };
 

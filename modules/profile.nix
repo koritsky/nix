@@ -33,6 +33,15 @@
         by another flake where the key isn't provisioned yet).
       '';
     };
+    fleetKey = lib.mkOption {
+      type = lib.types.bool;
+      default = config.profile.secrets;
+      description = ''
+        Whether to install the fleet SSH key (modules/fleet-key.nix) so this
+        server can ssh to the others without the Mac's agent. Needs the sops
+        age key, like `secrets`, but can be on without the other secrets.
+      '';
+    };
   };
 
   # mkDefault so the nix-darwin home-manager module (which sets these from the
