@@ -51,6 +51,9 @@
         sops-nix.homeManagerModules.sops
         stylix.homeModules.stylix
         { home.stateVersion = "26.05"; }
+        # Stylix master still declares 26.11 while nixpkgs/home-manager are on
+        # 27.05; drop this once stylix/stylix/release.nix moves to 27.05.
+        { stylix.enableReleaseChecks = false; }
       ];
 
       # deploy-rs's activate binary is a cache miss for us: deploy-rs.inputs.nixpkgs
