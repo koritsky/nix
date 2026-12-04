@@ -24,9 +24,9 @@
     updog.url = "git+ssh://git@github.com/yaak-ai/updog?ref=main";
     updog.inputs.nixpkgs.follows = "nixpkgs";
     # Prebuilt Rex + its home-manager module (services.rex runs the server on the
-    # Linux hosts, reachable over Rex's built-in Tailscale). Only the snapshot
-    # channel is published; flake.lock pins the exact release.
-    rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
+    # Linux hosts, reachable over Rex's built-in Tailscale). Public stable
+    # channel; flake.lock pins the exact release.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs";
   };
 
