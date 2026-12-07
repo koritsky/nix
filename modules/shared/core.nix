@@ -39,6 +39,7 @@
 
   home.packages = [
     pkgs.age
+    pkgs.antigravity-cli # `agy`, Google Antigravity's terminal agent
     pkgs.jq
     pkgs.just
     pkgs.ncdu
