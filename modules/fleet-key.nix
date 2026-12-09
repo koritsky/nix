@@ -27,7 +27,10 @@ in
   };
 
   programs.ssh.settings = lib.mkIf config.profile.fleetKey (
-    builtins.mapAttrs (_: _: { IdentityFile = "~/.ssh/id_fleet"; }) (import ../lib/ssh-hosts.nix)
+    # Same "name IP" patterns as modules/linux.nix, so ssh by IP uses the key too.
+    lib.mapAttrs' (
+      name: ip: lib.nameValuePair "${name} ${ip}" { IdentityFile = "~/.ssh/id_fleet"; }
+    ) (import ../lib/ssh-hosts.nix)
   );
 
   # Replace any older fleet line (rotation) and add the current one.

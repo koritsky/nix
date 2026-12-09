@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [ ./fleet-key.nix ];
@@ -45,12 +45,17 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    settings = builtins.mapAttrs (_: HostName: {
-      inherit HostName;
-      User = "nikita";
-      ForwardAgent = true;
-      UserKnownHostsFile = "~/.ssh/known_hosts ${../files/fleet-known-hosts}";
-    }) (import ../lib/ssh-hosts.nix);
+    # Each block matches the name and the IP (`Host kitkat 192.168.207.239`),
+    # so scripts that ssh by IP get the same settings, fleet key included.
+    settings = lib.mapAttrs' (
+      name: HostName:
+      lib.nameValuePair "${name} ${HostName}" {
+        inherit HostName;
+        User = "nikita";
+        ForwardAgent = true;
+        UserKnownHostsFile = "~/.ssh/known_hosts ${../files/fleet-known-hosts}";
+      }
+    ) (import ../lib/ssh-hosts.nix);
   };
 
   programs.yazi.keymap.mgr.prepend_keymap = [
