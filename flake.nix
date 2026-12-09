@@ -28,10 +28,35 @@
     # channel; flake.lock pins the exact release.
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Agent skills (modules/shared/agent-skills.nix): the module plus skill
+    # sources, none of them flakes. yaak-stack is private, hence SSH.
+    agent-skills.url = "github:Kyure-A/agent-skills-nix";
+    agent-skills.inputs.nixpkgs.follows = "nixpkgs";
+    anthropic-skills = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
+    rerun-skills = {
+      url = "github:rerun-io/rerun";
+      flake = false;
+    };
+    rust-skills = {
+      url = "github:actionbook/rust-skills";
+      flake = false;
+    };
+    copper-rs-skills = {
+      url = "github:copper-project/copper-rs-skills";
+      flake = false;
+    };
+    yaak-stack = {
+      url = "git+ssh://git@github.com/yaak-ai/stack?ref=main";
+      flake = false;
+    };
   };
 
   outputs =
-    {
+    inputs@{
       self,
       nixpkgs,
       home-manager,
@@ -50,6 +75,7 @@
       sharedHomeModules = [
         sops-nix.homeManagerModules.sops
         stylix.homeModules.stylix
+        inputs.agent-skills.homeManagerModules.default
         { home.stateVersion = "26.05"; }
         # Stylix master still declares 26.11 while nixpkgs/home-manager are on
         # 27.05; drop this once stylix/stylix/release.nix moves to 27.05.
@@ -85,6 +111,7 @@
             inherit system;
             config.allowUnfree = true;
           };
+          extraSpecialArgs = { inherit inputs; };
           # mkHome only builds the Linux servers; the Mac runs the Rex app.
           modules = sharedHomeModules ++ [
             rex.homeManagerModules.default
@@ -172,6 +199,7 @@
             home-manager.sharedModules = sharedHomeModules;
             # Servers that get the Mac's SSH agent in Rex (modules/darwin-rex.nix),
             # as host -> login user.
+            home-manager.extraSpecialArgs.inputs = inputs;
             home-manager.extraSpecialArgs.rexHosts =
               nixpkgs.lib.genAttrs (fleet ++ [ "renate" ]) (_: "nikita")
               // {

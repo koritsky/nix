@@ -1,5 +1,41 @@
 {
   "nodes": {
+    "agent-skills": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795905462,
+        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
+        "owner": "Kyure-A",
+        "repo": "agent-skills-nix",
+        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Kyure-A",
+        "repo": "agent-skills-nix",
+        "type": "github"
+      }
+    },
+    "anthropic-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796405336,
+        "narHash": "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=",
+        "owner": "anthropics",
+        "repo": "skills",
+        "rev": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anthropics",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -82,6 +118,22 @@
         "owner": "Homebrew",
         "ref": "7.0.4",
         "repo": "brew",
+        "type": "github"
+      }
+    },
+    "copper-rs-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796063161,
+        "narHash": "sha256-vC1cz2+FE3Gj8XPTUbrgxFQc31iXk3VuMLeXkJwA0DA=",
+        "owner": "copper-project",
+        "repo": "copper-rs-skills",
+        "rev": "d4d9da6ce2a7ce51b9e6cc0fb59e0ca48638a758",
+        "type": "github"
+      },
+      "original": {
+        "owner": "copper-project",
+        "repo": "copper-rs-skills",
         "type": "github"
       }
     },
@@ -312,6 +364,22 @@
         "type": "github"
       }
     },
+    "rerun-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796807537,
+        "narHash": "sha256-8J72EZ3FNhRxWssOf/FITL5hiOsT06y0UXVHXJa4hoM=",
+        "owner": "rerun-io",
+        "repo": "rerun",
+        "rev": "5738ab51de9005ff160f444ea52694b9d1e4d55e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rerun-io",
+        "repo": "rerun",
+        "type": "github"
+      }
+    },
     "rex": {
       "inputs": {
         "nixpkgs": [
@@ -331,16 +399,38 @@
     },
     "root": {
       "inputs": {
+        "agent-skills": "agent-skills",
+        "anthropic-skills": "anthropic-skills",
+        "copper-rs-skills": "copper-rs-skills",
         "deploy-rs": "deploy-rs",
         "home-manager": "home-manager",
         "homebrew-clawdboard": "homebrew-clawdboard",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
+        "rerun-skills": "rerun-skills",
         "rex": "rex",
+        "rust-skills": "rust-skills",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
-        "updog": "updog"
+        "updog": "updog",
+        "yaak-stack": "yaak-stack"
+      }
+    },
+    "rust-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1787483379,
+        "narHash": "sha256-IWK5ftgsABvASRNyGLLlQJNkA9U38esEeHkQz/sfMFE=",
+        "owner": "actionbook",
+        "repo": "rust-skills",
+        "rev": "5c40d3ad785193231b7d0dbfb8e1eb447e5edd94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "actionbook",
+        "repo": "rust-skills",
+        "type": "github"
       }
     },
     "sops-nix": {
@@ -528,6 +618,23 @@
         "owner": "numtide",
         "repo": "flake-utils",
         "type": "github"
+      }
+    },
+    "yaak-stack": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796218369,
+        "narHash": "sha256-noLLWuXIH7dyErNMzoTvydZB/yjnAa3t6InPCnpsNfM=",
+        "ref": "main",
+        "rev": "4788fa0c1ede74d727759f8baf20d674ec5e1c98",
+        "revCount": 10,
+        "type": "git",
+        "url": "ssh://git@github.com/yaak-ai/stack"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "ssh://git@github.com/yaak-ai/stack"
       }
     }
   },
