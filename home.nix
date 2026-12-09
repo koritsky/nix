@@ -12,5 +12,6 @@
     ./modules/shared/claude.nix
     ./modules/shared/codex.nix
     ./modules/shared/agent-skills.nix
+    ./modules/shared/agent-context.nix
   ];
 }
