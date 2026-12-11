@@ -167,6 +167,7 @@ in
         command = "bash ~/.claude/statusline.sh";
       };
       outputStyle = "Concise";
+      env.CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = "1";
       skipWebFetchPreflight = true;
       includeGitInstructions = true;
       preferredNotifChannel = "notifications_disabled";
