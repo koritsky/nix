@@ -7,6 +7,8 @@
 - Use native library APIs instead of custom helpers.
 - Keep README updates concise and minimal.
 - Run the existing tests and checks that cover what you changed.
+- Put generated assets (datasets, renders, large outputs) in
+  /nasa/team-space/nikita/, on the machines where it exists.
 - Clean up after yourself: delete files you generated (scratch scripts, logs,
   temporary outputs) once you no longer need them.
 
