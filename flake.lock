@@ -588,11 +588,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797255614,
-        "narHash": "sha256-gjTWr4sIyIeAV/Wv8Y+PIPCBzViAmr+AyPAu1PyUBWw=",
+        "lastModified": 1797325124,
+        "narHash": "sha256-YP8dwbUV90f1xsloCNfmNTjj+bxX8kE559XPAFqtWR8=",
         "ref": "main",
-        "rev": "8a8f533d25d2f2f26953c31e9caef15c8016049a",
-        "revCount": 115,
+        "rev": "330504c3f01147b9006788ab39e87e8865896c78",
+        "revCount": 116,
         "type": "git",
         "url": "ssh://git@github.com/yaak-ai/updog"
       },
