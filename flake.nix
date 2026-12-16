@@ -53,6 +53,13 @@
       url = "git+ssh://git@github.com/yaak-ai/stack?ref=main";
       flake = false;
     };
+
+    # Pi extension (modules/shared/pi.nix). Third-party code running with full
+    # permissions, so pinned to a release: read the diff before bumping the tag.
+    pi-rex-adapter = {
+      url = "github:xiangsam/pi-rex-adapter/v0.1.15";
+      flake = false;
+    };
   };
 
   outputs =

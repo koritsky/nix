@@ -364,6 +364,23 @@
         "type": "github"
       }
     },
+    "pi-rex-adapter": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797218649,
+        "narHash": "sha256-NCClhsaSzTyIa7VKuGOFDa5K65sE05DBsjvi3TDekg8=",
+        "owner": "xiangsam",
+        "repo": "pi-rex-adapter",
+        "rev": "77bccb383fc2b843fe68b806fd1c261155209263",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xiangsam",
+        "ref": "v0.1.15",
+        "repo": "pi-rex-adapter",
+        "type": "github"
+      }
+    },
     "rerun-skills": {
       "flake": false,
       "locked": {
@@ -408,6 +425,7 @@
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
+        "pi-rex-adapter": "pi-rex-adapter",
         "rerun-skills": "rerun-skills",
         "rex": "rex",
         "rust-skills": "rust-skills",
