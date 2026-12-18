@@ -1,24 +1,24 @@
 { lib, pkgs, ... }:
 
 let
-  version = "0.178.0";
+  version = "0.179.0";
   release =
     {
       aarch64-darwin = {
         target = "aarch64-apple-darwin";
-        hash = "a039520624ee9051173c11d88c46a3623d8820e17315176586573b2d3b651f8a";
+        hash = "f5ddaf7d46079c0129c96a7f338aaa45720dc01ff0c27354c211e7beeecc9333";
       };
       x86_64-darwin = {
         target = "x86_64-apple-darwin";
-        hash = "6350e06b4d66e6a93bd88eb47db88a8f2081a325a67d3a76763513c8431d1870";
+        hash = "5010d99ff76640592280ef1a9af4b784ea7dd035baddca03894bc32892c03f61";
       };
       aarch64-linux = {
         target = "aarch64-unknown-linux-musl";
-        hash = "bff839b7a3e92e73b3258f3edf5c518ce2c14d25541430f1e74f8bbb2fcaeb5c";
+        hash = "2e03124a73bd05e332fca1d82beccdcdc05890ec3629fba919aa4044bec7d179";
       };
       x86_64-linux = {
         target = "x86_64-unknown-linux-musl";
-        hash = "493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d";
+        hash = "415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf";
       };
     }
     .${pkgs.stdenv.hostPlatform.system} or null;
