@@ -48,7 +48,6 @@
     pkgs.gdrive3
     pkgs.sops
     pkgs.tealdeer
-    (pkgs.callPackage ../../pkgs/verda-cli.nix { })
   ];
 
   programs = {
