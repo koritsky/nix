@@ -40,6 +40,12 @@ let
       subdir = "skills";
       claude = false;
     };
+    # Our own (../../skills). Claude only: they need claude.ai's artifact tools.
+    own = {
+      path = ../../skills;
+      subdir = ".";
+      only = [ "claude" ];
+    };
   };
 
   # Top-level skill directories of a source.
@@ -60,11 +66,14 @@ in
       from: src:
       lib.genAttrs (skillsIn src) (path: {
         inherit from path;
-        agents = [
-          "agents"
-          "antigravity"
-        ]
-        ++ lib.optional (src.claude or true) "claude";
+        agents =
+          src.only or (
+            [
+              "agents"
+              "antigravity"
+            ]
+            ++ lib.optional (src.claude or true) "claude"
+          );
       })
     ) sources;
     # `link` needs static paths (relative to $HOME), not the targets' $HOME/...
