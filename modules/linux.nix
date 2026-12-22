@@ -47,15 +47,22 @@
     enableDefaultConfig = false;
     # Each block matches the name and the IP (`Host kitkat 192.168.207.239`),
     # so scripts that ssh by IP get the same settings, fleet key included.
-    settings = lib.mapAttrs' (
-      name: HostName:
-      lib.nameValuePair "${name} ${HostName}" {
-        inherit HostName;
-        User = "nikita";
-        ForwardAgent = true;
-        UserKnownHostsFile = "~/.ssh/known_hosts ${../files/fleet-known-hosts}";
-      }
-    ) (import ../lib/ssh-hosts.nix);
+    settings =
+      lib.mapAttrs' (
+        name: HostName:
+        lib.nameValuePair "${name} ${HostName}" {
+          inherit HostName;
+          User = "nikita";
+          ForwardAgent = true;
+          UserKnownHostsFile = "~/.ssh/known_hosts ${../files/fleet-known-hosts}";
+        }
+      ) (import ../lib/ssh-hosts.nix)
+      // {
+        # Public half only: it picks the key from the Mac's forwarded agent.
+        jupiter = import ../lib/jupiter-ssh.nix // {
+          IdentityFile = "${../files/jupiter.pub}";
+        };
+      };
   };
 
   programs.yazi.keymap.mgr.prepend_keymap = [

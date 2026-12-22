@@ -35,6 +35,9 @@ in
           HostName = "172.30.0.169";
           User = "root";
         };
+        jupiter = import ../lib/jupiter-ssh.nix // {
+          IdentityFile = "~/.ssh/id_ed25519_jupiter";
+        };
       };
   };
 }
