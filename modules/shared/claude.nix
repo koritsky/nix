@@ -54,8 +54,8 @@ in
       manifest = lib.importJSON ../../files/claude-manifest.json;
     };
     settings = {
-      model = "claude-opus-5-5";
-      effortLevel = "medium";
+      model = "claude-opus-5-6";
+      effortLevel = "high";
       permissions = {
         defaultMode = "auto";
         allow = [
