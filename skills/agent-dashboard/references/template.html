@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PROJECT status</title>
+<meta name="claude:search" content="A live status board for a project run by several AI agents and a coordinator: what the owner must do, phases, results against targets, next steps, findings, agents and events. Also known as a mission control or project dashboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111,#ececec);--dim:light-dark(#55585d,#a2a6ac);--line:light-dark(#b9bcc1,#3a3d42);--panel:light-dark(#f7f7f8,#1d1f22);--hot:#ff4f00;--hott:light-dark(#b83800,#ff8350);--good:light-dark(#006c10,#53c556);--bad:light-dark(#b62223,#ff7f7f);--base:light-dark(#777b82,#8b9097);--track:light-dark(#d7d9dd,#26282c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:68px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{font-weight:500;line-height:1.15}
+h1{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.02em;max-width:34ch;margin-block:6px 10px}h2{font-size:26px;letter-spacing:-.01em}h3{font-size:19px}
+a{color:inherit;text-underline-offset:3px}b{font-weight:500}.dim{color:var(--dim)}.small{font-size:14px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+nav,section,header{padding-inline:max(5vw,16px)}nav>div,section>*,header>*{max-width:1240px;margin-inline:auto}
+section,header{padding-block:clamp(20px,2.6vw,36px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav>div{display:flex;gap:4px 22px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;min-height:48px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;color:var(--dim)}nav a:hover{color:var(--ink);text-decoration:underline}
+summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;min-height:32px}summary::-webkit-details-marker{display:none}summary::before{content:"+";flex:none;width:14px;color:var(--dim)}details[open]>summary::before{content:"\2212"}summary:hover{text-decoration:underline;text-underline-offset:3px}details>:not(summary){margin-inline-start:26px}section>details>:not(summary){margin-inline-start:0;margin-top:14px}
+button{font:500 15px Geist,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:3px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.st{display:inline-flex;gap:6px;align-items:baseline;white-space:nowrap;font-size:14px;font-weight:500;color:var(--dim)}.st.good{color:var(--good)}.st.hot{color:var(--hott)}.st.bad{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline}
+.list>li{padding:11px 0;border-top:1px solid var(--line)}h2+.list,h2+div{margin-top:14px}
+#needs{margin-top:22px;padding:16px 18px;background:var(--panel);border-inline-start:6px solid var(--line)}#needs.on{border-color:var(--hot)}#needs li{padding-top:10px}#needs li b{font-size:18px}
+#paused{margin-top:14px;font-weight:500;color:var(--hott)}
+#phases{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:26px}#phases li{padding:12px 12px 0 0;border-top:4px solid var(--line);font-size:14px;line-height:1.4}#phases b{display:block;font-size:16px}#phases .good{border-color:var(--ink)}#phases .hot{border-color:var(--hot)}#phases .bad{border-color:var(--bad)}#phases .st{border:0}
+.grp{padding-block:18px;border-top:1px solid var(--line)}.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin:10px 0}.key span{display:inline-flex;gap:8px;align-items:center}.key i{width:18px;height:12px;background:var(--hot)}.key .base{background:var(--base)}.key .tick{width:2px;height:18px;background:var(--ink)}
+.lv{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px 28px;padding-block:12px}.bar{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:15px;margin-block:3px}.bar div{position:relative;height:14px;background:var(--track)}.bar i{display:block;height:100%;background:var(--hot)}.bar.base i{background:var(--base)}.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}
+.pr{display:grid;grid-template-columns:28px minmax(0,7fr) minmax(0,4fr) 120px;gap:4px 18px}
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px;margin-top:14px}.films video{display:block;width:100%;aspect-ratio:4/3;background:#141517;margin-bottom:8px}
+#words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:8px 24px}#words dt{font-weight:500}
+#s-agents{background:light-dark(#111,#0a0b0c);color:#f1f1f1;--ink:#f1f1f1;--bg:#111;--dim:#a9adb3;--line:#3b3e43;--good:#53c556;--hott:#ff8350;--bad:#ff8585}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px 18px}.agent{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 40px;padding-block:22px;border-top:1px solid var(--line)}.now{font-size:18px;line-height:1.4;margin-block:6px 10px}.steps li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;font-size:15px;margin-top:8px}
+details>table{width:calc(100% - 26px)}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-weight:500;color:var(--dim);font-size:14px}td,th{padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#log li{display:grid;grid-template-columns:118px 100px 150px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.chart{--s0:light-dark(#257de0,#338ced);--s1:light-dark(#d9541a,#e76624);margin-top:12px}.chart svg{display:block;width:100%;max-width:620px;height:auto;font:14px Geist,system-ui,sans-serif}.chart text{fill:var(--ink)}.chart .ax{fill:var(--dim)}.chart line{stroke:var(--line)}.chart path{fill:none;stroke-width:2;stroke-linejoin:round}
+@media(max-width:760px){.two,.lv,.agent{grid-template-columns:minmax(0,1fr)}#phases{grid-auto-flow:row}#phases li{border-top:0;border-inline-start:4px solid var(--line);padding:4px 0 12px 14px}.pr{grid-template-columns:24px minmax(0,1fr)}.pr>:nth-child(n+3){grid-column:2}#words{grid-template-columns:minmax(0,1fr);gap:2px}#words dd{margin-bottom:10px}#log li{grid-template-columns:repeat(3,auto);justify-content:start}#log li>:last-child{grid-column:1/-1}}
+</style></head><body>
+<nav aria-label="On this page"><div>
+<a href="#s-status">Status</a><a href="#s-results">Results</a><a href="#s-prs">Pull requests</a><a href="#s-next">What comes next</a><a href="#s-found">What we found</a><a href="#s-videos">Videos</a><a href="#s-agents">Agents</a><a href="#s-events">Events</a><a href="#s-words">Words used here</a>
+</div></nav>
+<header id="s-status"><p id="title" class="dim"></p><h1 id="headline">Loading the latest status…</h1><p id="fresh" class="dim small"></p><p id="paused" hidden></p><div id="needs" hidden></div><ol id="phases"></ol></header>
+<section id="s-results" hidden><h2>Results</h2><div id="results"></div></section>
+<section id="s-prs" hidden><h2>Pull requests, in merge order</h2><ol id="prs" class="list"></ol></section>
+<section><div class="two"><div id="s-next" hidden><h2>What comes next</h2><div id="next"></div></div><div id="s-found" hidden><h2>What we found</h2><div id="found"></div></div></div></section>
+<section id="s-videos" hidden><h2>Videos</h2><div id="videos"></div></section>
+<section id="s-agents" hidden><h2>Agents</h2><div id="tabs" role="group" aria-label="Show agent"></div><div id="agents"></div></section>
+<section id="s-events" hidden><details><summary><h2>Events</h2><span id="latest" class="dim small"></span></summary><ul id="log"></ul></details></section>
+<section id="s-words" hidden><h2>Words used here</h2><dl id="words" style="margin-top:14px"></dl></section>
+<script type="module">
+// Content comes from the database only; the fields are listed in the skill's references/data.md.
+const $=id=>document.getElementById(id);
+const h=(tag,attrs,...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{}))e.setAttribute(k,v);e.append(...kids.flat().filter(k=>k!=null&&k!=='').map(k=>k instanceof Node?k:String(k)));return e};
+const link=(url,text)=>/^https:\/\//.test(url||'')?h('a',{href:url,target:'_blank',rel:'noopener'},text):text;
+
+const STATES={done:['good','✓','Done'],doing:['hot','●','Active'],working:['hot','●','Working'],todo:['','○','Planned'],waiting:['','◌','Waiting'],paused:['','‖','Paused'],blocked:['bad','!','Blocked'],missed:['bad','✕','Missed']};
+let plan={},agents={},events=[],picked=null;
+// While the whole board is paused, nothing on it may look active.
+const live=s=>plan.state==='paused'&&(s==='doing'||s==='working')?'paused':s;
+const tone=s=>STATES[live(s)]?.[0]||'';
+const state=(s,word)=>{const[c,mark,name]=STATES[live(s)]||['','?',s||'No state'];return h('span',{class:'st '+c},h('span',{'aria-hidden':'true'},mark),word||name)};
+const prelim=x=>x.preliminary?h('span',{class:'dim small'},' (preliminary)'):null;
+
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-Date.parse(t))/6e4));return isNaN(m)?'at an unknown time':m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+' h ago':Math.floor(m/1440)+' d ago'};
+const clock=t=>{const d=new Date(t);return isNaN(d)?t||'':d.toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+const since=t=>h('time',{datetime:t||'',title:clock(t)},ago(t));
+setInterval(()=>document.querySelectorAll('time').forEach(e=>{e.textContent=ago(e.dateTime)}),30000);
+
+// Rebuilds an element only when its data changed, so playing videos and keyboard focus survive updates.
+const seen={};
+const put=(id,data,build)=>{const key=JSON.stringify([data,plan.state]);if(seen[id]===key)return;seen[id]=key;$(id).replaceChildren(...[build()].flat().filter(Boolean))};
+const section=(id,on)=>{$(id).hidden=!on;document.querySelector('nav a[href="#'+id+'"]').hidden=!on};
+const opened={};
+const fold=(id,open,head,...kids)=>{const e=h('details',{},h('summary',{},head),...kids);e.open=opened[id]??open;e.ontoggle=()=>{opened[id]=e.open};return e};
+
+const COLORS=['var(--s0)','var(--s1)'];
+function chart(c){
+ const s=(t,a,...k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const[n,v]of Object.entries(a))e.setAttribute(n,v);e.append(...k);return e};
+ const lo=Math.min(...c.xs),span=Math.max(...c.xs)-lo||1,X=v=>34+470*(v-lo)/span,Y=v=>190-176*v/c.ymax;
+ const ends=c.series.map(r=>Y(r.ys.findLast(y=>y!=null)??0)),gap=ends[1]-ends[0],push=Math.abs(gap)<18?(18-Math.abs(gap))/2:0,labelY=n=>ends[n]+5+(n===(gap<0?0:1)?push:-push);
+ return h('div',{class:'chart'},s('svg',{viewBox:'0 0 620 236',role:'img','aria-label':c.title},
+   ...[0,c.ymax/2,c.ymax].flatMap(v=>[s('line',{x1:34,x2:504,y1:Y(v),y2:Y(v)}),s('text',{class:'ax',x:26,y:Y(v)+5,'text-anchor':'end'},v)]),
+   ...c.xs.map(v=>s('text',{class:'ax',x:X(v),y:210,'text-anchor':'middle'},v)),s('text',{class:'ax',x:269,y:232,'text-anchor':'middle'},c.x),
+   ...c.series.flatMap((r,n)=>{const p=c.xs.map((x,i)=>[X(x),r.ys[i]]).filter(q=>q[1]!=null),end=p[p.length-1];return end?[s('path',{d:'M'+p.map(q=>q[0]+' '+Y(q[1])).join('L'),style:'stroke:'+COLORS[n]}),...p.map(q=>s('circle',{cx:q[0],cy:Y(q[1]),r:5,style:'fill:'+COLORS[n]})),s('text',{x:end[0]+12,y:labelY(n)},r.name+': '+end[1])]:[]})),
+  h('details',{},h('summary',{},'Show the numbers'),h('table',{},h('tr',{},h('th',{},c.x),c.series.map(r=>h('th',{},r.name))),c.xs.map((x,i)=>h('tr',{},h('td',{},x),c.series.map(r=>h('td',{},r.ys[i]==null?'Not measured':r.ys[i]+' of '+c.ymax)))))));
+}
+
+function drawPlan(){
+ if(plan.title){$('title').textContent=plan.title;document.title=plan.title}
+ $('headline').textContent=plan.headline||'No summary has been written yet.';
+ const last=Object.values(agents).map(a=>a.updated_at).filter(Boolean).sort().pop();
+ put('fresh',[plan.updated_at,last,plan.note],()=>['Summary written ',since(plan.updated_at),...(last?[' · latest agent report ',since(last)]:[]),plan.note?' · '+plan.note:'']);
+ $('paused').hidden=!['paused','done'].includes(plan.state);
+ $('paused').textContent=(plan.state==='done'?'Finished':'Paused')+(plan.state_since?' since '+clock(plan.state_since):'')+(plan.state_note?': '+plan.state_note:'');
+ const needs=[...(plan.needs||[]).map(n=>({...n,who:'Coordinator'})),...Object.values(agents).flatMap(a=>(a.needs||[]).map(n=>({...n,who:a.name})))];
+ $('needs').hidden=false;$('needs').classList.toggle('on',needs.length>0);
+ put('needs',needs,()=>needs.length?[h('h2',{},'Needs you ('+needs.length+')'),h('ul',{},needs.map(n=>h('li',{},h('b',{},link(n.url,n.text)),h('p',{class:'dim small'},n.blocks?'Holds up: '+n.blocks+' · ':'',n.who,...(n.since?[' · asked ',since(n.since)]:[])))))]:h('p',{},'Nothing needs you right now.'));
+ put('phases',plan.phases,()=>(plan.phases||[]).map((p,i)=>h('li',{class:tone(p.state)},h('b',{},i+1+'. '+p.title),state(p.state),h('div',{class:'dim'},p.who))));
+
+ const R=plan.results||[];section('s-results',R.length);
+ put('results',R,()=>R.map(g=>{
+  const bar=(c,k,r)=>k==null?null:h('div',{class:'bar '+c},h('div',{},h('i',{style:'width:'+100*k/r.n+'%'}),r.target==null?null:h('u',{style:'left:'+100*r.target/r.n+'%'})),h('span',{},k+' of '+r.n));
+  return h('div',{class:'grp'},h('h3',{},g.title),h('p',{class:'dim'},g.how),
+   h('div',{class:'key'},h('span',{},h('i',{}),g.best_label),g.baseline_label?h('span',{},h('i',{class:'base'}),g.baseline_label):null,g.rows.some(r=>r.target!=null)?h('span',{},h('i',{class:'tick'}),'Target'):null),
+   g.rows.map(r=>h('div',{class:'lv'},h('div',{},h('b',{},r.name),prelim(r),h('p',{class:'small dim'},r.what),r.target==null?null:h('p',{class:'small dim'},'Target '+r.target+' of '+r.n)),h('div',{},bar('',r.best,r),bar('base',r.baseline,r)))))}));
+
+ const PR=plan.prs||[];section('s-prs',PR.length);
+ put('prs',PR,()=>PR.map((p,i)=>h('li',{class:'pr'},h('span',{class:'dim'},i+1),h('div',{},h('b',{},link(p.url,p.title)),h('p',{class:'dim small'},p.note)),h('p',{class:'dim small'},p.who,p.base?', onto '+p.base:''),state(p.state,p.word))));
+
+ const N=plan.next||[],past=N.filter(n=>n.state==='done'),item=n=>h('li',{},h('div',{class:'row'},h('span',{},n.text),state(n.state)),h('p',{class:'dim small'},[n.who,n.when].filter(Boolean).join(' · ')));
+ section('s-next',N.length);
+ put('next',N,()=>[h('ol',{class:'list'},N.filter(n=>n.state!=='done').map(item)),past.length?fold('past',false,'Done ('+past.length+')',h('ul',{class:'list'},past.map(item))):null]);
+
+ const F=plan.found||[],find=(f,i)=>h('li',{},fold('found:'+f.title,i<3,h('b',{},f.title,prelim(f)),h('p',{class:'dim'},f.text),f.so_what?h('p',{},'What it means: '+f.so_what):null,f.chart?chart(f.chart):null));
+ section('s-found',F.length);
+ put('found',F,()=>[h('ul',{class:'list'},F.slice(0,5).map(find)),F.length>5?fold('older',false,'More findings ('+(F.length-5)+')',h('ul',{class:'list'},F.slice(5).map(f=>find(f,9)))):null]);
+
+ const V=plan.videos||[];section('s-videos',V.length);
+ put('videos',V,()=>V.map((g,i)=>fold('videos:'+g.title,i===0,h('h3',{},g.title),h('p',{class:'dim'},g.note),h('div',{class:'films'},g.items.map(v=>h('article',{},h('video',{controls:'',preload:'none',playsinline:'',src:v.src,'aria-label':v.title,...(v.poster?{poster:v.poster}:{})}),h('div',{class:'row'},h('b',{},v.title),state(v.state,v.word)),h('p',{class:'dim small'},v.text)))))));
+
+ const W=plan.words||[];section('s-words',W.length);
+ put('words',W,()=>W.flatMap(w=>[h('dt',{},w.term),h('dd',{},w.meaning)]));
+}
+
+function drawAgents(){
+ const ids=Object.keys(agents).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),show=ids.filter(i=>!picked||i===picked);
+ section('s-agents',ids.length);
+ put('tabs',[picked,ids.map(i=>agents[i].name)],()=>[[null,'All'],...ids.map(i=>[i,agents[i].name])].map(([i,name])=>{const b=h('button',{type:'button','aria-pressed':String(picked===i)},name);b.onclick=()=>{picked=i;drawAgents();document.querySelector('#tabs [aria-pressed=true]').focus()};return b}));
+ put('agents',show.map(i=>agents[i]),()=>show.map(i=>{const a=agents[i],S=a.steps||[],T=a.targets||[],B=a.branches||[];
+  return h('article',{class:'agent'},
+   h('div',{},h('div',{class:'row'},h('h3',{},a.name),state(a.state)),h('p',{class:'now'},a.now),a.waiting_on?h('p',{},'Waiting for: '+a.waiting_on):null,
+    h('p',{class:'small dim'},'Updated ',since(a.updated_at),a.host?' · runs on '+a.host:''),B.length?h('p',{class:'small dim'},B.flatMap((b,k)=>[k?', ':'',link(b.url,b.name)])):null),
+   h('div',{},!S.length?null:fold('steps:'+i,false,S.filter(s=>s.state==='done').length+' of '+S.length+' steps done',h('ol',{class:'steps'},S.map(s=>h('li',{},state(s.state),h('div',{},s.text,h('p',{class:'dim small'},s.note)))))),
+    T.length?fold('targets:'+i,false,'Measured against target ('+T.length+')',h('table',{},h('tr',{},['Measurement','Target','Measured',''].map(t=>h('th',{},t))),T.map(t=>h('tr',{},h('td',{},t.name),h('td',{},t.target),h('td',{},t.value||'Not yet',prelim(t)),h('td',{},state(t.state,{done:'Met',doing:'Measuring',todo:'Pending'}[t.state])))))):null))}));
+ const E=events.filter(e=>!picked||e.who===picked).slice(0,60);section('s-events',events.length);
+ $('latest').textContent=E.length?'Latest: '+clock(E[0].at):'';
+ put('log',[E,ids.map(i=>agents[i].name)],()=>E.length?E.map(e=>h('li',{},h('span',{class:'dim'},clock(e.at)),h('b',{},e.kind),h('span',{},agents[e.who]?.name||'Coordinator'),h('span',{},link(e.url,e.text)))):h('li',{},'No events from this agent.'));
+}
+
+const draw=()=>{drawPlan();drawAgents()};
+const say=t=>{$('headline').textContent=t};
+const slow=setTimeout(()=>say('The status data has not loaded. Check that you are signed in to claude.ai.'),10000);
+const db=await window.claude?.use('db');
+if(!db){clearTimeout(slow);say('The status data is not available in this view. Open the page on claude.ai while signed in.')}
+else{
+ const fail=e=>{clearTimeout(slow);say('Could not read the status data: '+(e?.message||e))};
+ db.collection('status').onSnapshot(s=>{clearTimeout(slow);agents={};plan={};for(const d of s.docs)if(d.id==='plan')plan=d.data();else agents[d.id]=d.data();draw()},fail);
+ db.collection('log').orderBy('at','desc').limit(100).onSnapshot(s=>{events=s.docs.map(d=>d.data());drawAgents()},fail);
+}
+</script></body></html>
